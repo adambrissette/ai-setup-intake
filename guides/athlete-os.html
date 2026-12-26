@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athlete OS guide</title>
+<meta name="claude:search" content="A free step-by-step guide to building an Athlete Operating System dashboard with Claude. It gives a copy-paste prompt, five setup steps, fixes for common problems and a first action for today. It looks like a dark mobile-friendly guide page with orange accents and a copy button. Also called a Claude prompt guide, fitness dashboard tutorial or AI training tracker how-to.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1216;--card:#181c22;--ink:#f4f5f7;--mute:#a3a8b0;--line:#2a2f37;--or:#e85d2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,7vw,48px);letter-spacing:-.02em}
+h2{font-size:22px;margin-bottom:12px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:40px 0 28px;background:radial-gradient(120% 90% at 85% 0%,rgba(232,93,42,.28),transparent 60%)}
+.by{font-size:14px;color:var(--mute);margin-bottom:14px}
+.by b{color:var(--or)}
+.hero p{font-size:19px;margin:14px 0 0;max-width:34em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="by">Free guide from <b>@adamlearnsai</b></div>
+  <h1>Build your Athlete Operating System with Claude</h1>
+  <p>One dashboard that plans your 2027 training: a morning readiness score, a sore-muscle body map, training and strength charts, nutrition, a 12-week block and a year heatmap.</p>
+  <div class="chips"><span>About 20 minutes</span><span>No coding</span><span>Works in Claude</span></div>
+</div></header>
+
+<main class="wrap">
+<style>
+.need{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.need li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.prompt{position:relative;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px;line-height:1.55}
+.copy{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--or);color:#fff;font:600 16px Geist,system-ui,sans-serif;cursor:pointer;margin-top:12px}
+.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--or);color:#fff;font-weight:700;display:grid;place-items:center}
+.fix{display:grid;gap:10px}
+.fix div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fix b{display:block}
+.today{background:linear-gradient(135deg,rgba(232,93,42,.18),rgba(232,93,42,.05));border:1px solid rgba(232,93,42,.5);border-radius:16px;padding:18px}
+.cta{text-align:center;padding:34px 0 48px}
+.cta p{max-width:30em;margin:10px auto 0}
+.cta .kw{display:inline-block;margin-top:16px;background:var(--or);color:#fff;font-weight:700;font-size:20px;padding:10px 22px;border-radius:14px;letter-spacing:.04em}
+</style>
+
+<section>
+  <h2>What you need</h2>
+  <ul class="need">
+    <li><b>Claude</b> on the web, desktop or phone app. A paid plan gives you more room to keep tweaking it.</li>
+    <li><b>20 minutes</b> to build it and make it yours.</li>
+    <li><b>Your last week of training</b> roughly in your head, so you can log real numbers right away.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The prompt</h2>
+  <p class="mute" style="margin-top:0">Copy this into a new Claude chat exactly as it is.</p>
+  <div class="prompt" id="prompt">Build me an Athlete Operating System for 2027 as one interactive page. Dark glassy tech look over a mountain background, icon sidebar, hover effects, a short loading animation on open. Tabs:
+Today: morning check-in (sleep, soreness, energy, stress) that gives a readiness score out of 100 and a go hard / train smart / recover call, a tap-to-mark body map for sore muscles, today's session, a 14-day trend, a note to self.
+Train: log sessions (type, minutes, km, effort 1-10). Load = minutes x effort. Weekly load chart + session mix donut.
+Strength: log sets (lift, lb, reps), estimated 1-rep max with trend lines.
+Fuel: protein, calorie and water targets with rings + 14-day chart.
+Plan: 12-week block (3 build weeks, 1 easier week, taper) with planned vs done chart.
+Year: 12-month heatmap, totals, PRs, 2027 goals.
+Add sample data so I can see it work, a button to clear it, and save what I log.</div>
+  <button class="copy" id="copyBtn" type="button">Copy the prompt</button>
+  <span class="mute" id="copied" style="margin-left:10px;font-size:15px"></span>
+</section>
+
+<section>
+  <h2>Set it up in 5 steps</h2>
+  <ol class="steps">
+    <li><div><b>Paste the prompt.</b> Open Claude, start a new chat and paste it in.</div></li>
+    <li><div><b>Open it full screen.</b> When it's built, open the page and click through every tab.</div></li>
+    <li><div><b>Make it yours by asking.</b> Try "make it more compact," "make the body map look more advanced" or "add an Ask the coach button that reads my check-in." That's how mine got to look like the video.</div></li>
+    <li><div><b>Clear the sample data.</b> Hit the clear button, then log your last workout and your targets.</div></li>
+    <li><div><b>Bookmark it.</b> Check in every morning. The daily check-in is what makes it useful.</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>What mine looks like</h2>
+  <p style="margin-top:0">Watch the video this guide came from: the loading screen, the readiness score counting up, the body map changing your score, and the charts across every tab. Yours won't be identical, because Claude builds a fresh version each time and you shape it with your own requests.</p>
+</section>
+
+<section>
+  <h2>If it breaks</h2>
+  <div class="fix">
+    <div><b>It looks plain or cramped.</b>Ask: "Make it look more like a modern fitness app, glass cards, more compact, so each tab fits on one screen."</div>
+    <div><b>A button or chart doesn't work.</b>Tell Claude exactly what you clicked and what happened. "When I click Save check-in, nothing changes." It will fix that part.</div>
+    <div><b>Your data disappeared.</b>Ask Claude to make sure it saves what you log on the page, then open the same page each time rather than starting a new chat.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Do this today</h2>
+  <div class="today">Build it, clear the sample data, and log one real thing: last night's sleep or your last workout. Tomorrow morning, do your first check-in and see your readiness score.</div>
+</section>
+
+<section class="cta" style="border:0">
+  <h2>Want a system like this built for your life or your business?</h2>
+  <p class="mute">In a 90-minute AI Setup Session we find the 3 things eating your week and build them together, live. You leave with them working.</p>
+  <div class="kw">Comment SETUP</div>
+  <p class="mute" style="font-size:15px">on any @adamlearnsai video and I'll send you the details.</p>
+</section>
+</main>
+
+<script>
+{
+  const btn = document.getElementById('copyBtn'), out = document.getElementById('copied');
+  btn.addEventListener('click', async () => {
+    const text = document.getElementById('prompt').textContent;
+    try { await navigator.clipboard.writeText(text); out.textContent = 'Copied. Paste it into Claude.'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('prompt'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      out.textContent = 'Selected. Press copy on your phone or Ctrl+C.';
+    }
+  });
+}
+</script>
+</body>
+</html>
