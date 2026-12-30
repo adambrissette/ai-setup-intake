@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI video editing guide</title>
+<meta name="claude:search" content="A free step-by-step guide to setting up an AI video editing system with Claude Code. You film yourself talking, Whisper transcribes it, and Claude cuts pauses, adds word-by-word captions, zooms and sound, then exports a vertical video. It gives a copy-paste setup prompt, a per-video prompt, steps and fixes. It looks like a dark mobile-friendly guide page with orange accents and copy buttons. Also called an auto-editing workflow, TikTok editing with AI or Claude Code video editor how-to.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1216;--card:#181c22;--ink:#f4f5f7;--mute:#a3a8b0;--line:#2a2f37;--or:#e85d2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,7vw,48px);letter-spacing:-.02em}
+h2{font-size:22px;margin-bottom:12px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:40px 0 28px;background:radial-gradient(120% 90% at 85% 0%,rgba(232,93,42,.28),transparent 60%)}
+.by{font-size:14px;color:var(--mute);margin-bottom:14px}
+.by b{color:var(--or)}
+.hero p{font-size:19px;margin:14px 0 0;max-width:34em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="by">Free guide from <b>@adamlearnsai</b></div>
+  <h1>My videos edit themselves. Here's the setup.</h1>
+  <p>I film myself talking. Claude finds my best takes, cuts every pause, adds word-by-word captions, zooms, sound and music, and exports a vertical video ready for TikTok, Reels and Shorts.</p>
+  <div class="chips"><span>About 1 hour to set up</span><span>You don't write code</span><span>Claude Code + free tools</span></div>
+</div></header>
+
+<main class="wrap">
+<style>
+.need{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.need li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.prompt{position:relative;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px;line-height:1.55}
+.copy{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--or);color:#fff;font:600 16px Geist,system-ui,sans-serif;cursor:pointer;margin-top:12px}
+.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--or);color:#fff;font-weight:700;display:grid;place-items:center}
+.fix{display:grid;gap:10px}
+.fix div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fix b{display:block}
+.today{background:linear-gradient(135deg,rgba(232,93,42,.18),rgba(232,93,42,.05));border:1px solid rgba(232,93,42,.5);border-radius:16px;padding:18px}
+.cta{text-align:center;padding:34px 0 48px}
+.cta p{max-width:30em;margin:10px auto 0}
+.cta .kw{display:inline-block;margin-top:16px;background:var(--or);color:#fff;font-weight:700;font-size:20px;padding:10px 22px;border-radius:14px;letter-spacing:.04em}
+</style>
+<section>
+  <h2>What you need</h2>
+  <ul class="need">
+    <li><b>Claude Code</b> (the Claude desktop app's Code tab, on a paid plan). This does the editing on your computer.</li>
+    <li><b>A Windows or Mac computer</b> with some free space. Claude installs the free tools (FFmpeg and Whisper) for you.</li>
+    <li><b>Your phone</b> to film. Turn off HDR video in your camera settings, or colours can look washed out after upload.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Prompt 1: set it up (once)</h2>
+  <p class="mute" style="margin-top:0">Make an empty folder called Video Edits, open it in Claude Code, and paste this. Change [YOUR COLOUR] to your brand colour.</p>
+  <div class="prompt" id="prompt">Set up a video editing workspace in this folder for my short-form vertical videos (TikTok, Reels, Shorts). I'm not technical, so install and check everything yourself and explain anything you need me to do. Ask before anything that needs admin rights.
+
+1. Install free tools: FFmpeg, and whisper.cpp with the base English model for transcribing. Test both.
+2. Make these folders: inbox (my raw footage, never edit or delete it), projects (one folder per video), exports (finished videos).
+3. Write a CLAUDE.md file with these editing rules so every session follows them:
+- Transcribe with Whisper using word timestamps. Find pauses first and transcribe each speech segment separately for accurate timing. If I give you my script, pass it to Whisper as a prompt so names are spelled right.
+- Keep my best take of each line. Cut every pause over 0.3 seconds. Never cut into a word.
+- Phone footage: convert to a steady 30 fps before cutting so frames don't stutter or repeat.
+- Captions: word by word, max 3 words per line, bold white with a dark outline, one keyword per line in my accent colour [YOUR COLOUR]. Place them lower-middle, below my chin.
+- Keep the top 240 px, right 180 px and bottom 420 px clear for app buttons.
+- Show the hook as big text in the first 3 seconds.
+- Add a few subtle zoom punch-ins on key lines, light whoosh/pop sounds (max ~6) and a quiet music bed well under my voice. Normalize loudness to -14 LUFS.
+- Export 1080x1920, 30 fps, H.264, high quality. No outro: end on my last word so it loops.
+- Before you deliver: check frames at every cut for jumps or repeated frames, and tell me what to listen for, since you can't hear the audio.
+- One video per session. Give me a short note: what you did, anything you changed, what to check with sound on.
+4. When it's ready, tell me exactly how to drop in my first video.</div>
+  <button class="copy" id="copyBtn" type="button">Copy the setup prompt</button>
+  <span class="mute" id="copied" style="margin-left:10px;font-size:15px"></span>
+</section>
+
+<section>
+  <h2>Prompt 2: every new video</h2>
+  <p class="mute" style="margin-top:0">Drop your raw clip in the inbox folder, start a new Claude Code chat in the same folder, and paste this.</p>
+  <div class="prompt" id="prompt2">New video in inbox: [FILE NAME].
+Script / what I meant to say: [PASTE IT, or "use the transcript"].
+Hook text: [FIRST LINE].
+Blur anything? [YES: what / NO].
+Follow CLAUDE.md and export it to exports.</div>
+  <button class="copy" id="copyBtn2" type="button">Copy the video prompt</button>
+  <span class="mute" id="copied2" style="margin-left:10px;font-size:15px"></span>
+</section>
+
+<section>
+  <h2>Set it up in 5 steps</h2>
+  <ol class="steps">
+    <li><div><b>Run Prompt 1.</b> Let Claude install and test everything. Say yes when it asks to run commands. This is the longest part.</div></li>
+    <li><div><b>Film one talking take.</b> Chest-up, good light. Leave a pause between lines and redo any line you flub; Claude keeps the best one.</div></li>
+    <li><div><b>Send it to your computer.</b> AirDrop, LocalSend or a cable, straight into the inbox folder.</div></li>
+    <li><div><b>Run Prompt 2.</b> Claude transcribes, cuts, captions, adds sound and exports to the exports folder.</div></li>
+    <li><div><b>Watch it with sound on.</b> Tell Claude what to fix in plain words: "the music is too loud," "the cut after 'Claude' is jumpy." It updates the video and your rules.</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>What mine looks like</h2>
+  <p style="margin-top:0">In the video you saw my raw take, ums and pauses included, next to the finished version. My setup also uses HyperFrames for the animated cards above my head, which you can add later by asking Claude: "Add animated text cards that pop in above my head on key lines." Start with captions and cuts first. That's most of the time saved.</p>
+</section>
+
+<section>
+  <h2>If it breaks</h2>
+  <div class="fix">
+    <div><b>Captions are out of sync.</b>Ask: "Re-run Whisper on each speech segment separately and rebuild the captions from those timings."</div>
+    <div><b>Pauses aren't getting cut.</b>Ask: "Lower the silence threshold and cut every pause over 0.3 seconds, without cutting into words."</div>
+    <div><b>Names are spelled wrong in captions.</b>Paste your script into Prompt 2. Claude passes it to Whisper so words like "Claude" come out right.</div>
+    <div><b>A frame jumps or repeats at a cut.</b>Ask: "Convert my clip to a steady 30 fps first, then re-cut by frame number and check the frames at every cut."</div>
+  </div>
+</section>
+
+<section>
+  <h2>Do this today</h2>
+  <div class="today">Run the setup prompt tonight. Tomorrow, film one 30-second take about anything and run Prompt 2. Your first edit will take a few rounds of feedback. After that, each video gets faster because your rules are saved.</div>
+</section>
+
+<section class="cta" style="border:0">
+  <h2>Want a system like this built for your life or your business?</h2>
+  <p class="mute">In a 90-minute AI Setup Session we find the 3 things eating your week and build them together, live. You leave with them working.</p>
+  <div class="kw">Comment SETUP</div>
+  <p class="mute" style="font-size:15px">on any @adamlearnsai video and I'll send you the details.</p>
+</section>
+</main>
+
+<script>
+{
+  function wire(btnId, srcId, outId) {
+    const btn = document.getElementById(btnId), out = document.getElementById(outId);
+    btn.addEventListener('click', async () => {
+      const text = document.getElementById(srcId).textContent;
+      try { await navigator.clipboard.writeText(text); out.textContent = 'Copied. Paste it into Claude Code.'; }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(document.getElementById(srcId));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        out.textContent = 'Selected. Press Ctrl+C or Cmd+C.';
+      }
+    });
+  }
+  wire('copyBtn','prompt','copied'); wire('copyBtn2','prompt2','copied2');
+}
+</script>
+</body>
+</html>
