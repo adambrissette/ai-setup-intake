@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice notes to to-do list guide</title>
+<meta name="claude:search" content="A free step-by-step guide to turning a 60-second voice note into a to-do list, a follow-up message and reminders with a Claude Project. It gives copy-paste project instructions, steps for the phone app, how reminders work on iPhone and Android, and fixes for missed tasks or wrong projects. It looks like a dark mobile-friendly guide page with orange accents and a copy button. Also called a voice memo organizer, brain dump prompt or notes app replacement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1216;--card:#181c22;--ink:#f4f5f7;--mute:#a3a8b0;--line:#2a2f37;--or:#e85d2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,7vw,48px);letter-spacing:-.02em}
+h2{font-size:22px;margin-bottom:12px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:40px 0 28px;background:radial-gradient(120% 90% at 85% 0%,rgba(232,93,42,.28),transparent 60%)}
+.by{font-size:14px;color:var(--mute);margin-bottom:14px}
+.by b{color:var(--or)}
+.hero p{font-size:19px;margin:14px 0 0;max-width:34em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="by">Free guide from <b>@adamlearnsai</b></div>
+  <h1>Stop typing notes you’ll never read again</h1>
+  <p>Talk to Claude for 60 seconds after a call or when an idea hits. You get back a to-do list, a follow-up message and your reminders, already sorted by project.</p>
+  <div class="chips"><span>About 10 minutes to set up</span><span>No coding</span><span>Works in Claude</span></div>
+</div></header>
+
+<main class="wrap">
+<style>
+.need{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.need li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.prompt{position:relative;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px;line-height:1.55}
+.copy{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--or);color:#fff;font:600 16px Geist,system-ui,sans-serif;cursor:pointer;margin-top:12px}
+.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--or);color:#fff;font-weight:700;display:grid;place-items:center}
+.fix{display:grid;gap:10px}
+.fix div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fix b{display:block}
+.today{background:linear-gradient(135deg,rgba(232,93,42,.18),rgba(232,93,42,.05));border:1px solid rgba(232,93,42,.5);border-radius:16px;padding:18px}
+.cta{text-align:center;padding:34px 0 48px}
+.cta p{max-width:30em;margin:10px auto 0}
+.cta .kw{display:inline-block;margin-top:16px;background:var(--or);color:#fff;font-weight:700;font-size:20px;padding:10px 22px;border-radius:14px;letter-spacing:.04em}
+</style>
+<section>
+  <h2>What you need</h2>
+  <ul class="need">
+    <li><b>The Claude app</b> on your phone. The free plan works: it includes voice dictation and up to 5 projects, and you only need one. Heavy use can hit the free plan’s usage limits.</li>
+    <li><b>A list of what you’re working on.</b> Three to six projects, clients or areas of your life, with the names of the people involved.</li>
+    <li><b>An iPhone if you want Claude to add the reminders for you.</b> On Android, Claude writes them out and you add them yourself.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The prompt</h2>
+  <p class="mute" style="margin-top:0">Paste this into a Claude Project’s instructions once, not into every chat. Swap the lines in [brackets] for your own projects first.</p>
+  <div class="prompt" id="prompt">You sort my voice notes. I'll talk for about a minute after a call or when I have an idea. It will be messy. Turn it into a to-do list, a follow-up message and reminders, filed under the right project.
+
+MY PROJECTS (edit this part)
+- [Project name]: [who's involved, what it's about]
+- [Project name]: [who's involved, what it's about]
+- Personal: errands, appointments, paperwork
+
+Every time I send a note, reply in this order:
+
+1. TO-DO LIST
+Group the tasks under my project names. One line each, starting with a verb. Add a date only if I said one.
+
+2. FOLLOW-UP
+If I promised something or just talked to someone, write a short message I can send them. 5 sentences max, friendly, plain words. If nobody needs one, write "No follow-up needed."
+
+3. REMINDERS
+List only what I asked to be reminded about or gave a time for: what, which project, date and time. If you can add reminders on this device, add them to the list with the same name as the project. If you can't, write them so I can copy them into my phone.
+
+Rules:
+- Only use what I said. Never invent a task, name, price or date.
+- If something could belong to two projects, or a time is unclear, put it under CHECK WITH ME and ask one short question.
+- Work out words like "tomorrow" or "Friday" from today's date and write the actual date.
+- If I mention a project that isn't on my list, ask if I want to add it.
+- Don't summarize the note back to me. Go straight to the list.</div>
+  <button class="copy" id="copyBtn" type="button">Copy the prompt</button>
+  <span class="mute" id="copied" style="margin-left:10px;font-size:15px"></span>
+</section>
+
+<section>
+  <h2>Set it up in 5 steps</h2>
+  <ol class="steps">
+    <li><div><b>Make the project.</b> On claude.ai, open Projects and click New Project. Call it “Voice notes.”</div></li>
+    <li><div><b>Paste the prompt.</b> Click “Set project instructions,” paste it in, fill in MY PROJECTS and save. This is the part that lets Claude file things in the right place.</div></li>
+    <li><div><b>Match your reminder lists (iPhone).</b> In Apple’s Reminders app, make one list for each project with the same name. Claude can add reminders to a list, but it can’t create the list.</div></li>
+    <li><div><b>Talk.</b> In the Claude app, start a chat inside the Voice notes project, tap the microphone, talk for up to a minute, then tap the arrow to send. Say names and dates out loud.</div></li>
+    <li><div><b>Check, then send.</b> Read the list. Claude drafts the follow-up but doesn’t send it, so you review it and hit send. On iPhone, allow access to Reminders the first time Claude asks, then check the time is right.</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>What mine looks like</h2>
+  <p style="margin-top:0">In the video, one note after a call turns into five to-dos under three projects, a short follow-up email and a reminder for 10 the next morning. The call and the names are a made-up example. Here is that note, so you can test your setup with it:</p>
+  <p class="mute">“Okay, just got off the phone with Priya. She loves the new menu design. I told her I’d send the final quote by Friday. I also need to book a photographer for the café. Remind me to call the print shop tomorrow at 10. Oh, fix the contact page on the shop website. And I still have to renew my passport.”</p>
+  <p>To match the video, use these projects: Café menu (Priya, print shop, photographer), Shop website (pages, updates, bugs) and Personal.</p>
+</section>
+
+<section>
+  <h2>If it breaks</h2>
+  <div class="fix">
+    <div><b>It missed something you said.</b>Tell Claude: “List every commitment I made in that note first, then redo the to-do list.”</div>
+    <div><b>It filed a task under the wrong project.</b>Tell Claude: “Anything about [name or topic] goes under [project].” Then add that line to MY PROJECTS so it sticks.</div>
+    <div><b>The reminder didn’t show up on your phone.</b>On iPhone, check that Claude has access to Reminders in Settings, then say: “Add that reminder to my [project] list for [day and time].” On Android, or if it still won’t add it, say: “Write each reminder on one line so I can copy it.”</div>
+  </div>
+</section>
+
+<section>
+  <h2>Do this today</h2>
+  <div class="today">Set up the project with your real project names. After your next call, talk for 60 seconds before you do anything else, and send the follow-up while it’s fresh.</div>
+  <p class="mute" style="font-size:15px">Only record your own recap, not the other person, and leave out anything private you wouldn’t want in a chat. Features checked December 30, 2026.</p>
+</section>
+
+<section class="cta" style="border:0">
+  <h2>Want a system like this built for your life or your business?</h2>
+  <p class="mute">In a 90-minute AI Setup Session we find the 3 things eating your week and build them together, live. You leave with them working.</p>
+  <div class="kw">Comment SETUP</div>
+  <p class="mute" style="font-size:15px">on any @adamlearnsai video and I'll send you the details.</p>
+</section>
+</main>
+
+<script>
+{
+  const btn = document.getElementById('copyBtn'), out = document.getElementById('copied');
+  btn.addEventListener('click', async () => {
+    const text = document.getElementById('prompt').textContent;
+    try { await navigator.clipboard.writeText(text); out.textContent = 'Copied. Paste it into Claude.'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('prompt'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      out.textContent = 'Selected. Press copy on your phone or Ctrl+C.';
+    }
+  });
+}
+</script>
+</body>
+</html>
