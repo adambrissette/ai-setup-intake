@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fridge photo to 5 dinners guide</title>
+<meta name="claude:search" content="A free step-by-step guide to turning photos of your fridge and pantry into 5 dinners and a short grocery list with Claude. It gives a copy-paste prompt with a spot for allergies and foods to avoid, 5 setup steps, fixes for missed or misread food, and a first action for tonight. It looks like a dark mobile-friendly guide page with orange accents and a copy button. Also called a meal plan from a fridge photo, use what you have recipes or a weekly dinner planner prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1216;--card:#181c22;--ink:#f4f5f7;--mute:#a3a8b0;--line:#2a2f37;--or:#e85d2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,7vw,48px);letter-spacing:-.02em}
+h2{font-size:22px;margin-bottom:12px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:40px 0 28px;background:radial-gradient(120% 90% at 85% 0%,rgba(232,93,42,.28),transparent 60%)}
+.by{font-size:14px;color:var(--mute);margin-bottom:14px}
+.by b{color:var(--or)}
+.hero p{font-size:19px;margin:14px 0 0;max-width:34em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="by">Free guide from <b>@adamlearnsai</b></div>
+  <h1>Stop looking up recipes. Photograph your fridge instead.</h1>
+  <p>Take one photo of your fridge and one of your pantry, hand them to Claude, and get back 5 dinners built from food you already have. The food that spoils first gets used first, and the grocery list has only what's missing.</p>
+  <div class="chips"><span>About 10 minutes</span><span>No coding</span><span>Works in Claude</span></div>
+</div></header>
+
+<main class="wrap">
+<style>
+.need{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.need li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.prompt{position:relative;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px;line-height:1.55}
+.copy{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--or);color:#fff;font:600 16px Geist,system-ui,sans-serif;cursor:pointer;margin-top:12px}
+.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--or);color:#fff;font-weight:700;display:grid;place-items:center}
+.fix{display:grid;gap:10px}
+.fix div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fix b{display:block}
+.today{background:linear-gradient(135deg,rgba(232,93,42,.18),rgba(232,93,42,.05));border:1px solid rgba(232,93,42,.5);border-radius:16px;padding:18px}
+.cta{text-align:center;padding:34px 0 48px}
+.cta p{max-width:30em;margin:10px auto 0}
+.cta .kw{display:inline-block;margin-top:16px;background:var(--or);color:#fff;font-weight:700;font-size:20px;padding:10px 22px;border-radius:14px;letter-spacing:.04em}
+</style>
+<section>
+  <h2>What you need</h2>
+  <ul class="need">
+    <li><b>Claude</b> on the web, desktop or phone app. The phone app is easiest: take the photos and upload them in the same place. You can attach photos on the free plan, which has usage limits.</li>
+    <li><b>2 to 4 photos</b> of your fridge, freezer and pantry, with the doors open and the lights on.</li>
+    <li><b>Your no-go list</b>: allergies, foods to avoid, and anything your house won't eat.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The prompt</h2>
+  <p class="mute" style="margin-top:0">Start a new Claude chat, attach your photos, paste this in, and fill in the 5 lines at the top before you send it.</p>
+  <div class="prompt" id="prompt">I'm attaching photos of my fridge and pantry. Plan 5 dinners from what I already have.
+
+About us (I've filled this in):
+- People eating: [2]
+- Allergies: [none, or list them]
+- Foods to avoid or that we don't like: [list them]
+- Time I have to cook on a weeknight: [30 minutes]
+- Food that needs to go soon, with use-by dates if I know them: [list it, or "not sure"]
+
+Step 1. List every food you can see, grouped as Fridge, Freezer and Pantry. If you can't tell what something is, put it under "Not sure" instead of guessing.
+
+Step 2. Plan 5 dinners, Monday to Friday:
+- Use the food that needs to go soon first, then fresh food that usually spoils quickly, like leafy greens, mushrooms, berries and fresh meat or fish.
+- Build each dinner mostly from my list. Each one can need 2 extra ingredients at most.
+- Never use anything from my allergy or avoid lines, and flag any packaged food where I should check the label.
+- For each dinner give me: the name, what it uses from my kitchen, what's missing, the cooking time, and 4 to 6 short steps.
+
+Step 3. Write one grocery list with only the missing ingredients, grouped by store section. Don't list anything I already have.
+
+Before you finish, check that every ingredient in the 5 dinners is either on my list from Step 1 or on the grocery list.</div>
+  <button class="copy" id="copyBtn" type="button">Copy the prompt</button>
+  <span class="mute" id="copied" style="margin-left:10px;font-size:15px"></span>
+</section>
+
+<section>
+  <h2>Set it up in 5 steps</h2>
+  <ol class="steps">
+    <li><div><b>Take the photos.</b> Doors open, lights on, one photo per area. Move tall things aside so you can see the back, and open the drawers.</div></li>
+    <li><div><b>Fill in the 5 lines.</b> Allergies and foods to avoid matter most. Claude can't know them from a photo.</div></li>
+    <li><div><b>Upload and run.</b> New Claude chat, attach the photos, paste the prompt, send.</div></li>
+    <li><div><b>Check the food list first.</b> Fix anything it got wrong, like "that's sour cream, not yogurt" or "we're out of rice," and ask it to redo the plan.</div></li>
+    <li><div><b>Save the grocery list.</b> Copy it into your notes or reminders app, then run the same prompt next week with new photos.</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>What mine looks like</h2>
+  <p style="margin-top:0">The video shows the idea with a sample fridge and pantry: two photos go in, and 5 dinners come out. The spinach and mushrooms go into Monday's omelette and Tuesday's pasta because they spoil first. The grocery list has the 4 things that weren't in the photos: chicken thighs, parmesan, tortillas and curry powder. Yours will look different, because it starts from your kitchen.</p>
+</section>
+
+<section>
+  <h2>If it breaks</h2>
+  <div class="fix">
+    <div><b>It missed food or got something wrong.</b>Tell Claude: "You missed the eggs, and the white tub is sour cream. Update the list, then redo the plan." A closer photo of that shelf helps too.</div>
+    <div><b>The grocery list is too long.</b>Tell Claude: "Swap any dinner that needs more than 2 extra ingredients for one that uses what I already have."</div>
+    <div><b>The dinners all taste the same.</b>Tell Claude: "Keep the ingredients, but make each night a different style of food, and don't repeat a main ingredient two nights in a row."</div>
+  </div>
+</section>
+
+<section>
+  <h2>Do this today</h2>
+  <div class="today">Take one photo of your fridge right now and run the prompt for tonight only. Change "5 dinners" to "1 dinner" and see what it finds.</div>
+  <p class="mute" style="font-size:15px">Check use-by dates and the food itself before you cook. Claude can't tell from a photo whether something is still safe to eat. If you have an allergy, read the labels yourself every time.</p>
+</section>
+
+<section class="cta" style="border:0">
+  <h2>Want a system like this built for your life or your business?</h2>
+  <p class="mute">In a 90-minute AI Setup Session we find the 3 things eating your week and build them together, live. You leave with them working.</p>
+  <div class="kw">Comment SETUP</div>
+  <p class="mute" style="font-size:15px">on any @adamlearnsai video and I'll send you the details.</p>
+</section>
+</main>
+
+<script>
+{
+  const btn = document.getElementById('copyBtn'), out = document.getElementById('copied');
+  btn.addEventListener('click', async () => {
+    const text = document.getElementById('prompt').textContent;
+    try { await navigator.clipboard.writeText(text); out.textContent = 'Copied. Paste it into Claude.'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('prompt'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      out.textContent = 'Selected. Press copy on your phone or Ctrl+C.';
+    }
+  });
+}
+</script>
+</body>
+</html>
